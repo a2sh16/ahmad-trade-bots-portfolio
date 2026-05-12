@@ -1,0 +1,50 @@
+graph TB
+    subgraph LAUNCHER["🚀 Master Launcher"]
+        L[Process Manager\nHealth Monitor\nAuto-Restart]
+    end
+
+    subgraph BOTS["⚙️ 10 Strategy Bots"]
+        B1[BOT 01\n🚀 Gap and Go]
+        B2[BOT 02\n📐 Opening Range]
+        B3[BOT 03\n📊 VWAP]
+        B4[BOT 04\n📈 EMA Cross]
+        B5[BOT 05\n🔄 RSI Reversion]
+        B6[BOT 06\n💥 BB Squeeze]
+        B7[BOT 07\n📰 News Catalyst]
+        B8[BOT 08\n⚡ MACD Scalper]
+        B9[BOT 09\n🧱 S/R Bounce]
+        B10[BOT 10\n🌅 Pre-market]
+    end
+
+    subgraph SHARED["🧠 Shared Intelligence Layer"]
+        AI[AI Engine\nGPT-4.1-mini\nApprove / Reject / Adjust]
+        BASE[Base Bot Framework\n1-min Loop\nPosition Manager]
+        SCANNER[Market Scanner\nWatchlist Builder]
+        INDICATORS[Technical Indicators\nEMA · RSI · MACD\nVWAP · ATR · BB]
+        RISK[Risk Manager\nStop-Loss · Circuit Breaker\nPosition Sizing]
+        NOTIFY[Notifier\nRate Limiter\nPriority Filter]
+        MONITOR[Performance Monitor\nBot Comparison\nOutperformer Detection]
+    end
+
+    subgraph INTEGRATIONS["🔌 External Integrations"]
+        ALPACA[Alpaca Markets\nPaper Trading API]
+        DATA[Alpaca Data API\n1-min and 5-min Bars]
+        GPT[OpenAI API\nGPT-4.1-mini]
+         TG[Telegram
+Private Bot]
+        LOGS[Log Files\nPer-bot Per-day]
+    end
+
+    L -->|spawns| B1 & B2 & B3 & B4 & B5 & B6 & B7 & B8 & B9 & B10
+    B1 & B2 & B3 & B4 & B5 & B6 & B7 & B8 & B9 & B10 --> BASE
+    BASE -->|candidate signal| AI
+    BASE --> SCANNER & INDICATORS & RISK & NOTIFY
+    AI -->|decision| BASE
+    AI -->|analyze| GPT
+    SCANNER & INDICATORS -->|market data| DATA
+    BASE -->|orders| ALPACA
+    BASE -->|account data| ALPACA
+    NOTIFY -->|real alerts| TG
+    NOTIFY --> LOGS
+    MONITOR -->|reads equity| ALPACA
+    MONITOR -->|digest| NOTIFY
